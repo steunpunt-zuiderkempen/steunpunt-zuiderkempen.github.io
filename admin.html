@@ -1,552 +1,112 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="nl-BE">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex, nofollow">
-  <title>Ledenbeheer – ’t Steunpunt</title>
-
-  <style>
-    :root {
-      --blue: #234b78;
-      --orange: #e99030;
-      --light: #e3eefb;
-      --ink: #263d52;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      font-family: system-ui, sans-serif;
-      color: var(--ink);
-      background: linear-gradient(120deg, #dceafb, #edf3fa, #fff2e2);
-    }
-
-    header {
-      background: var(--blue);
-      color: white;
-      padding: 22px 30px;
-      border-bottom: 5px solid var(--orange);
-    }
-
-    .header-inner {
-      max-width: 1150px;
-      margin: auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 20px;
-    }
-
-    h1 {
-      margin: 0;
-      font-size: 30px;
-    }
-
-    .region {
-      color: #ffd09b;
-      letter-spacing: 3px;
-      font-size: 12px;
-      font-weight: bold;
-    }
-
-    main {
-      max-width: 1150px;
-      margin: 30px auto;
-      padding: 0 20px;
-    }
-
-    h2, h3 {
-      color: var(--blue);
-    }
-
-    .welcome {
-      margin-bottom: 25px;
-    }
-
-    .counters {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 18px;
-      margin-bottom: 30px;
-    }
-
-    .counter {
-      background: white;
-      border-radius: 15px;
-      padding: 24px;
-      text-align: center;
-      box-shadow: 0 6px 20px #234b7810;
-      border-top: 4px solid var(--blue);
-    }
-
-    .counter.pending {
-      border-top-color: var(--orange);
-    }
-
-    .number {
-      display: block;
-      font-size: 38px;
-      font-weight: bold;
-      color: var(--blue);
-      margin-bottom: 5px;
-    }
-
-    .panel {
-      background: white;
-      border-radius: 15px;
-      padding: 24px;
-      margin-bottom: 25px;
-      box-shadow: 0 6px 20px #234b7810;
-    }
-
-    .panel h3 {
-      margin-top: 0;
-    }
-
-    .table-wrap {
-      overflow-x: auto;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      text-align: left;
-    }
-
-    th {
-      background: var(--light);
-      color: var(--blue);
-    }
-
-    th, td {
-      padding: 14px;
-      border-bottom: 1px solid #e6edf4;
-    }
-
-    button, .back {
-      border: none;
-      border-radius: 8px;
-      padding: 11px 17px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    button:disabled {
-      opacity: .5;
-      cursor: wait;
-    }
-
-    .approve {
-      background: #dff3e5;
-      color: #21683b;
-    }
-
-    .revoke {
-      background: #fde7e7;
-      color: #a52b2b;
-    }
-
-    .logout {
-      background: var(--orange);
-      color: #30200f;
-    }
-
-    .back {
-      background: var(--light);
-      color: var(--blue);
-      text-decoration: none;
-      display: inline-block;
-    }
-
-    .empty {
-      color: #718096;
-      padding: 12px 0;
-    }
-
-    #message {
-      white-space: pre-wrap;
-      margin-bottom: 20px;
-    }
-
-    footer {
-      text-align: center;
-      padding: 25px;
-      color: #657789;
-      font-size: 13px;
-    }
-
-    [hidden] {
-      display: none !important;
-    }
-
-    @media (max-width: 600px) {
-      header {
-        padding: 20px;
-      }
-
-      .panel {
-        padding: 15px;
-      }
-
-      th, td {
-        padding: 10px;
-      }
-    }
-  </style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#234d80">
+<title>Ledenbeheer – ’t Steunpunt</title>
+<style>
+:root{--blue:#234d80;--orange:#e58b32;--light:#e3eefb;--ink:#263b52}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:linear-gradient(120deg,#dceafb,#edf3fa,#fff2e2)}header{background:var(--blue);color:white;padding:22px 30px;border-bottom:5px solid var(--orange)}.header-inner{max-width:1150px;margin:auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px}h1{margin:0;font-size:30px}.region{color:#ffd09b;letter-spacing:3px;font-size:12px;font-weight:700}main{max-width:1150px;margin:30px auto;padding:0 20px}h2,h3{color:var(--blue)}.welcome{margin-bottom:25px}.counters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-bottom:30px}.counter{background:white;border-radius:15px;padding:24px 12px;text-align:center;box-shadow:0 6px 20px #234b7810;border-top:4px solid var(--blue);font-weight:600}.counter.pending{border-top-color:var(--orange)}.counter.excluded{border-top-color:#a52b2b}.number{display:block;font-size:38px;font-weight:700;color:var(--blue);margin-bottom:5px}.panel{background:white;border-radius:15px;padding:24px;margin-bottom:25px;box-shadow:0 6px 20px #234b7810}.panel h3{margin-top:0}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;text-align:left}th{background:var(--light);color:var(--blue)}th,td{padding:14px;border-bottom:1px solid #e6edf4;overflow-wrap:anywhere}button,.back{border:none;border-radius:8px;padding:11px 17px;font:600 14px system-ui;cursor:pointer}button:disabled{opacity:.5;cursor:wait}.approve{background:#dff3e5;color:#21683b}.reject{background:#fde7e7;color:#a52b2b}.block{background:#fff0d6;color:#80500e}.logout{background:var(--orange);color:#30200f}.back{background:var(--light);color:var(--blue);text-decoration:none;display:inline-block}.actions{display:flex;gap:8px;flex-wrap:wrap}.empty{color:#60738a;padding:12px 0}.error{color:#a52b2b}#message{white-space:pre-wrap;margin-bottom:20px}footer{text-align:center;padding:25px;color:#52677c;font-size:13px}a:focus-visible,button:focus-visible{outline:3px solid #b65c15;outline-offset:3px}[hidden]{display:none!important}@media(max-width:760px){.counters{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{padding:15px}th,td{padding:10px}header{padding:20px}}@media(max-width:480px){main{padding:0 12px}.counter{padding:15px 7px;font-size:14px}.number{font-size:30px}table,tbody,tr,td{display:block;width:100%}thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}tr{border-bottom:1px solid #d5e0eb;padding:10px 0}td{border:0;padding:5px 0}.actions button{flex:1 1 auto}}
+</style>
 </head>
-
 <body>
-
-<header>
-  <div class="header-inner">
-    <div>
-      <h1>’t Steunpunt</h1>
-      <div class="region">ZUIDERKEMPEN</div>
-    </div>
-
-    <button id="logout" class="logout" hidden>
-      Afmelden
-    </button>
-  </div>
-</header>
-
+<header><div class="header-inner"><div><h1>’t Steunpunt</h1><div class="region">ZUIDERKEMPEN</div></div><button id="logout" class="logout" hidden>Afmelden</button></div></header>
 <main>
-
-  <p id="message" role="status" aria-live="polite">
-    Toegang controleren...
-  </p>
-
-  <div id="dashboard" hidden>
-
-    <div class="welcome">
-      <h2>Beheerderspaneel</h2>
-      <p id="welcome"></p>
-    </div>
-
-    <div class="counters">
-
-      <div class="counter pending">
-        <span class="number" id="pendingCount">0</span>
-        Wachtende aanvragen
-      </div>
-
-      <div class="counter">
-        <span class="number" id="approvedCount">0</span>
-        Goedgekeurde leden
-      </div>
-
-      <div class="counter">
-        <span class="number" id="totalCount">0</span>
-        Totaal aantal leden
-      </div>
-
-    </div>
-
-    <section class="panel">
-      <h3>Nieuwe en wachtende aanvragen</h3>
-      <div id="pendingList"></div>
-    </section>
-
-    <section class="panel">
-      <h3>Goedgekeurde leden</h3>
-      <div id="approvedList"></div>
-    </section>
-
-    <a class="back" href="login.html">
-      ← Terug naar mijn account
-    </a>
-
-  </div>
-
+<p id="message" role="status" aria-live="polite">Toegang controleren...</p>
+<div id="dashboard" hidden>
+<div class="welcome"><h2>Beheerderspaneel</h2><p id="welcome"></p></div>
+<div class="counters">
+<div class="counter pending"><span class="number" id="pendingCount">0</span>Wachtende aanvragen</div>
+<div class="counter"><span class="number" id="approvedCount">0</span>Goedgekeurde leden</div>
+<div class="counter excluded"><span class="number" id="excludedCount">0</span>Afgekeurd / geblokkeerd</div>
+<div class="counter"><span class="number" id="totalCount">0</span>Totaal aantal ledenaccounts</div>
+</div>
+<section class="panel"><h3>Nieuwe en wachtende aanvragen</h3><div id="pendingList"></div></section>
+<section class="panel"><h3>Goedgekeurde leden</h3><div id="approvedList"></div></section>
+<section class="panel"><h3>Afgekeurde en geblokkeerde accounts</h3><div id="excludedList"></div></section>
+</div>
+<a class="back" href="login.html">← Terug naar mijn account</a>
 </main>
-
-<footer>
-  vzw ’t Steunpunt – Zuiderkempen<br>
-  Samen tegen armoede en eenzaamheid
-</footer>
-
+<footer>vzw ’t Steunpunt – Zuiderkempen<br>Samen tegen armoede en eenzaamheid</footer>
 <script type="module">
-
-  import { auth, db } from "./firebase-config.js";
-
-  import {
-    onAuthStateChanged,
-    signOut
-  } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-
-  import {
-    doc,
-    getDoc,
-    collection,
-    onSnapshot,
-    updateDoc
-  } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
-
-  const dashboard = document.getElementById("dashboard");
-  const message = document.getElementById("message");
-  const logout = document.getElementById("logout");
-
-  let unsubscribe = null;
-  let stopProfile = null;
-  let session = 0;
-
-  function clearDashboard() {
-    dashboard.hidden = true;
-
-    document.getElementById("pendingList").replaceChildren();
-    document.getElementById("approvedList").replaceChildren();
-
-    if (unsubscribe) {
-      unsubscribe();
-      unsubscribe = null;
-    }
-  }
-
-  onAuthStateChanged(auth, async (user) => {
-
-    const currentSession = ++session;
-
-    clearDashboard();
-
-    if (stopProfile) {
-      stopProfile();
-      stopProfile = null;
-    }
-
-    logout.hidden = !user;
-
-    if (!user) {
-      window.location.replace("login.html");
-      return;
-    }
-
-    message.textContent = "Beheerdersrechten controleren...";
-
-    try {
-
-      const profileRef = doc(db, "users", user.uid);
-      const profile = await getDoc(profileRef);
-
-      if (currentSession !== session) return;
-
-      if (
-        !profile.exists() ||
-        profile.data().role !== "admin" ||
-        profile.data().approved !== true
-      ) {
-        message.textContent =
-          "Je hebt geen toegang tot het beheerderspaneel.";
-        return;
-      }
-
-      document.getElementById("welcome").textContent =
-        "Welkom, " + profile.data().name + ".";
-
-      stopProfile = onSnapshot(profileRef, (snapshot) => {
-
-        if (currentSession !== session) return;
-
-        if (
-          !snapshot.exists() ||
-          snapshot.data().role !== "admin" ||
-          snapshot.data().approved !== true
-        ) {
-          clearDashboard();
-          message.textContent =
-            "Je beheerdersrechten zijn niet meer geldig.";
-        }
-
-      }, () => {
-        clearDashboard();
-        message.textContent =
-          "Je beheerdersrechten konden niet worden gecontroleerd.";
-      });
-
-      dashboard.hidden = false;
-      message.textContent = "";
-
-      unsubscribe = onSnapshot(
-        collection(db, "users"),
-
-        (snapshot) => {
-
-          if (currentSession !== session || dashboard.hidden) return;
-
-          const members = [];
-
-          snapshot.forEach((item) => {
-
-            const data = item.data();
-
-            if (data.role === "member") {
-              members.push({
-                ...data,
-                id: item.id
-              });
-            }
-
-          });
-
-          members.sort((a, b) =>
-            String(a.name || "").localeCompare(
-              String(b.name || ""), "nl"
-            )
-          );
-
-          const pending = members.filter(
-            member => member.approved !== true
-          );
-
-          const approved = members.filter(
-            member => member.approved === true
-          );
-
-          document.getElementById("pendingCount").textContent =
-            pending.length;
-
-          document.getElementById("approvedCount").textContent =
-            approved.length;
-
-          document.getElementById("totalCount").textContent =
-            members.length;
-
-          renderTable("pendingList", pending, false);
-          renderTable("approvedList", approved, true);
-
-        },
-
-        (error) => {
-          clearDashboard();
-          message.textContent =
-            "Leden konden niet worden geladen: " + error.message;
-        }
-
-      );
-
-    } catch (error) {
-
-      if (currentSession !== session) return;
-
-      clearDashboard();
-      message.textContent =
-        "Er is een fout opgetreden: " + error.message;
-
-    }
-
-  });
-
-  function renderTable(containerId, members, approved) {
-
-    const container = document.getElementById(containerId);
-    container.replaceChildren();
-
-    if (members.length === 0) {
-
-      const empty = document.createElement("p");
-      empty.className = "empty";
-
-      empty.textContent = approved
-        ? "Er zijn nog geen goedgekeurde leden."
-        : "Er zijn momenteel geen wachtende aanvragen.";
-
-      container.appendChild(empty);
-      return;
-    }
-
-    const wrapper = document.createElement("div");
-    wrapper.className = "table-wrap";
-
-    const table = document.createElement("table");
-    const head = table.createTHead();
-    const headerRow = head.insertRow();
-
-    ["Naam", "E-mailadres", "Actie"].forEach((label) => {
-
-      const th = document.createElement("th");
-      th.textContent = label;
-      headerRow.appendChild(th);
-
+const el=id=>document.getElementById(id);
+const dashboard=el('dashboard');
+function message(text,error=false){el('message').textContent=text;el('message').className=error?'error':'';}
+async function start(){
+ const {auth,db}=await import('./firebase-config.js');
+ const {onAuthStateChanged,signOut}=await import('https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js');
+ const {doc,collection,onSnapshot,updateDoc}=await import('https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js');
+ let stopList=null,stopProfile=null,session=0,authorized=false,listGeneration=0;
+ const labels={pending:'In afwachting',approved:'Goedgekeurd',rejected:'Afgekeurd',blocked:'Geblokkeerd',invalid:'Ongeldige status'};
+ function statusOf(p){
+  const s=p.status??(p.approved===true?'approved':'pending');
+  return ['pending','approved','rejected','blocked'].includes(s)&&p.approved===(s==='approved')?s:'invalid';
+ }
+ function clearDashboard(){
+  authorized=false;listGeneration++;dashboard.hidden=true;
+  if(stopList){stopList();stopList=null;}
+  for(const id of ['pendingList','approvedList','excludedList'])el(id).replaceChildren();
+  for(const id of ['pendingCount','approvedCount','excludedCount','totalCount'])el(id).textContent='0';
+ }
+ function renderTable(id,members,kind){
+  const container=el(id);container.replaceChildren();
+  if(!members.length){const p=document.createElement('p');p.className='empty';p.textContent={pending:'Er zijn momenteel geen wachtende aanvragen.',approved:'Er zijn nog geen goedgekeurde leden.',excluded:'Er zijn geen afgekeurde of geblokkeerde accounts.'}[kind];container.append(p);return;}
+  const wrapper=document.createElement('div');wrapper.className='table-wrap';const table=document.createElement('table');
+  const head=table.createTHead().insertRow();for(const title of ['Naam','E-mailadres','Status','Actie']){const th=document.createElement('th');th.scope='col';th.textContent=title;head.append(th);}
+  const body=table.createTBody();
+  for(const member of members){
+   const row=body.insertRow();row.insertCell().textContent=member.name||'Onbekend';row.insertCell().textContent=member.email||'';row.insertCell().textContent=labels[member.state];
+   const cell=row.insertCell(),actions=document.createElement('div');actions.className='actions';cell.append(actions);
+   const options=kind==='pending'?[['Goedkeuren','approved','approve'],['Afkeuren','rejected','reject']]:kind==='approved'?[['Blokkeren','blocked','block']]:[['Heractiveren','approved','approve'],['Terug naar wachtlijst','pending','secondary']];
+   for(const [label,next,style] of options){
+    const button=document.createElement('button');button.textContent=label;button.className=style;
+    button.addEventListener('click',async()=>{
+     if(!authorized||!auth.currentUser)return;
+     if(!confirm(label+': '+(member.name||member.email)+'?'))return;
+     const actionSession=session,actionGeneration=listGeneration;
+     for(const b of actions.querySelectorAll('button'))b.disabled=true;
+     try{
+      await updateDoc(doc(db,'users',member.id),{status:next,approved:next==='approved'});
+      if(actionSession===session&&actionGeneration===listGeneration&&authorized)message('Status gewijzigd: '+labels[next]+'.');
+     }catch(e){if(actionSession===session&&actionGeneration===listGeneration&&authorized){message('De wijziging is mislukt. Controleer je verbinding en de gepubliceerde beveiligingsregels.',true);for(const b of actions.querySelectorAll('button'))b.disabled=false;}}
     });
-
-    const body = table.createTBody();
-
-    members.forEach((member) => {
-
-      const row = body.insertRow();
-
-      row.insertCell().textContent = member.name || "Onbekend";
-      row.insertCell().textContent = member.email || "";
-
-      const actionCell = row.insertCell();
-      const button = document.createElement("button");
-
-      button.className = approved ? "revoke" : "approve";
-
-      button.textContent = approved
-        ? "Toegang intrekken"
-        : "Goedkeuren";
-
-      button.addEventListener("click", async () => {
-
-        const question = approved
-          ? "Wil je de toegang van " + member.name + " intrekken?"
-          : "Wil je " + member.name + " goedkeuren?";
-
-        if (!window.confirm(question)) return;
-
-        button.disabled = true;
-
-        try {
-
-          await updateDoc(doc(db, "users", member.id), {
-            approved: !approved
-          });
-
-          message.textContent = approved
-            ? "De toegang is ingetrokken."
-            : "Het lid is goedgekeurd.";
-
-        } catch (error) {
-
-          message.textContent =
-            "De wijziging is mislukt: " + error.message;
-
-          button.disabled = false;
-
-        }
-
-      });
-
-      actionCell.appendChild(button);
-
-    });
-
-    wrapper.appendChild(table);
-    container.appendChild(wrapper);
-
+    actions.append(button);
+   }
   }
-
-  logout.addEventListener("click", async () => {
-
-    try {
-      await signOut(auth);
-      window.location.replace("login.html");
-    } catch (error) {
-      message.textContent =
-        "Afmelden is mislukt: " + error.message;
-    }
-
-  });
-
+  wrapper.append(table);container.append(wrapper);
+ }
+ function loadMembers(current){
+  const generation=++listGeneration;
+  stopList=onSnapshot(collection(db,'users'),{includeMetadataChanges:true},snap=>{
+   if(current!==session||generation!==listGeneration||!authorized)return;
+   if(snap.metadata.fromCache){dashboard.hidden=true;message('Wachten op verbinding om ledengegevens te controleren...');return;}
+   const members=[];snap.forEach(item=>{const p=item.data();if(p.role==='member')members.push({...p,id:item.id,state:statusOf(p)});});
+   members.sort((a,b)=>String(a.name||'').localeCompare(String(b.name||''),'nl'));
+   const pending=members.filter(m=>m.state==='pending'),approved=members.filter(m=>m.state==='approved'),excluded=members.filter(m=>!['pending','approved'].includes(m.state));
+   el('pendingCount').textContent=pending.length;el('approvedCount').textContent=approved.length;el('excludedCount').textContent=excluded.length;el('totalCount').textContent=members.length;
+   renderTable('pendingList',pending,'pending');renderTable('approvedList',approved,'approved');renderTable('excludedList',excluded,'excluded');
+   if(dashboard.hidden)message('');dashboard.hidden=false;
+  },()=>{if(current===session&&generation===listGeneration){clearDashboard();message('Leden konden niet worden geladen. Meld je opnieuw aan of controleer je verbinding.',true);}});
+ }
+ onAuthStateChanged(auth,user=>{
+  const current=++session;clearDashboard();if(stopProfile){stopProfile();stopProfile=null;}
+  el('logout').hidden=!user;
+  if(!user){location.replace('login.html');return;}
+  message('Beheerdersrechten controleren...');
+  stopProfile=onSnapshot(doc(db,'users',user.uid),{includeMetadataChanges:true},snap=>{
+   if(current!==session)return;
+   if(snap.metadata.fromCache){clearDashboard();message('Wachten op verbinding om je beheerdersrechten te controleren...');return;}
+   const p=snap.exists()?snap.data():null;
+   if(!p||p.role!=='admin'||p.approved!==true){
+    clearDashboard();message('Je hebt geen toegang tot het beheerderspaneel.',true);return;
+   }
+   el('welcome').textContent='Welkom, '+p.name+'.';
+   if(!authorized){authorized=true;message('Leden laden...');loadMembers(current);}
+  },()=>{if(current===session){clearDashboard();message('Je beheerdersrechten konden niet worden gecontroleerd.',true);}});
+ });
+ el('logout').onclick=async()=>{try{await signOut(auth);location.replace('login.html');}catch(e){message('Afmelden is mislukt. Probeer opnieuw.',true);}};
+}
+start().catch(e=>{console.error(e);message('De verbinding met Firebase is mislukt. Probeer later opnieuw.',true);});
 </script>
-
 </body>
 </html>
