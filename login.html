@@ -4,78 +4,131 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#234d80">
   <title>Aanmelden – ’t Steunpunt</title>
 
   <style>
-    * { box-sizing: border-box; }
+    :root {
+      --blue: #234d80;
+      --orange: #e58b32;
+      --light: #edf4fc;
+      --ink: #263b52;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
 
     body {
       margin: 0;
       min-height: 100vh;
+      min-height: 100svh;
       display: grid;
       place-items: center;
-      padding: 20px;
-      background: radial-gradient(ellipse at top, #faf6ea, #e0eadf);
-      font-family: system-ui, sans-serif;
-      color: #354139;
+      padding: 24px;
+      background: linear-gradient(
+        135deg,
+        #d9eaff 0%,
+        #edf4fc 55%,
+        #fff0df 100%
+      );
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      color: var(--ink);
     }
 
     main {
       width: 100%;
-      max-width: 440px;
-      background: #fffefa;
-      padding: 32px;
+      max-width: 460px;
+      background: #ffffff;
+      padding: 36px;
       border-radius: 22px;
-      border: 1px solid #d6e0d2;
-      box-shadow: 0 15px 55px rgba(49,86,61,.09);
+      border-top: 6px solid var(--orange);
+      box-shadow: 0 18px 55px rgba(35,77,128,.15);
     }
 
     h1 {
-      font-family: Georgia, serif;
-      color: #31563d;
+      color: var(--blue);
       text-align: center;
-      font-size: 2.5rem;
+      font-size: clamp(2rem, 7vw, 2.7rem);
+      font-weight: 800;
+      letter-spacing: -1.5px;
       margin: 0;
     }
 
     .region {
       text-align: center;
       text-transform: uppercase;
-      letter-spacing: .15em;
-      color: #31563d;
-      margin-bottom: 25px;
+      letter-spacing: .19em;
+      color: #a65312;
+      font-size: .85rem;
+      font-weight: 700;
+      margin: 8px 0 16px;
+    }
+
+    .slogan {
+      text-align: center;
+      font-size: .85rem;
+      color: #64748b;
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    hr {
+      width: 55px;
+      height: 4px;
+      background: var(--orange);
+      border: 0;
+      border-radius: 4px;
+      margin: 24px auto;
     }
 
     h2 {
       text-align: center;
-      color: #31563d;
+      color: var(--blue);
+      font-size: 1.4rem;
+      margin: 0 0 24px;
     }
 
     label {
       display: block;
-      margin-top: 15px;
+      margin-top: 16px;
+      font-size: .9rem;
       font-weight: 600;
     }
 
     input {
       width: 100%;
       padding: 13px;
-      margin-top: 6px;
-      border: 1px solid #b9c9b8;
-      border-radius: 8px;
-      font-size: 16px;
+      margin-top: 7px;
+      background: #f8fbff;
+      border: 1px solid #c8d8eb;
+      border-radius: 10px;
+      font: inherit;
+      color: var(--ink);
+    }
+
+    input:focus {
+      outline: 2px solid #e58b32;
+      outline-offset: 2px;
+      background: white;
     }
 
     button {
       width: 100%;
-      padding: 13px;
-      margin-top: 16px;
+      padding: 14px;
+      margin-top: 18px;
       border: 0;
-      border-radius: 8px;
-      background: #31563d;
-      color: white;
+      border-radius: 10px;
+      background: var(--orange);
+      color: #382008;
       font-size: 16px;
+      font-weight: 700;
       cursor: pointer;
+      transition: background .2s;
+    }
+
+    button:hover {
+      background: #f0a04e;
     }
 
     button:disabled {
@@ -84,43 +137,80 @@
     }
 
     .secondary {
-      background: #e8eee5;
-      color: #31563d;
+      background: #e3eefc;
+      color: var(--blue);
+    }
+
+    .secondary:hover {
+      background: #d3e4fa;
     }
 
     .link {
       background: transparent;
-      color: #31563d;
+      color: var(--blue);
+      font-size: .85rem;
+      font-weight: 500;
       text-decoration: underline;
-      margin-top: 5px;
+      margin-top: 6px;
+    }
+
+    .link:hover {
+      background: #f3f7fc;
     }
 
     #message {
       white-space: pre-line;
       text-align: center;
-      line-height: 1.5;
+      line-height: 1.6;
       margin-top: 20px;
+      font-size: .95rem;
     }
 
-    .error { color: #a32626; }
-    .success { color: #31563d; }
+    .error {
+      color: #b42318;
+    }
+
+    .success {
+      color: var(--blue);
+    }
 
     .home {
       display: block;
       text-align: center;
-      margin-top: 25px;
-      color: #31563d;
+      margin-top: 26px;
+      color: var(--blue);
+      font-size: .85rem;
     }
 
-    [hidden] { display: none !important; }
+    #logoutButton {
+      background: var(--blue);
+      color: white;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    @media (max-width: 480px) {
+      main {
+        padding: 26px 22px;
+      }
+    }
   </style>
 </head>
 
 <body>
+
 <main>
 
   <h1>’t Steunpunt</h1>
   <p class="region">Zuiderkempen</p>
+
+  <p class="slogan">
+    Samen tegen armoede en eenzaamheid
+  </p>
+
+  <hr>
 
   <h2 id="heading">Aanmelden</h2>
 
@@ -128,22 +218,29 @@
 
     <div id="nameField" hidden>
       <label for="name">Voornaam en familienaam</label>
-      <input id="name" type="text" autocomplete="name" maxlength="120">
+      <input id="name" type="text"
+             autocomplete="name" maxlength="120">
     </div>
 
     <label for="email">E-mailadres</label>
-    <input id="email" type="email" autocomplete="email" required>
+    <input id="email" type="email"
+           autocomplete="email" required>
 
     <label for="password">Wachtwoord</label>
-    <input id="password" type="password" autocomplete="current-password" required>
+    <input id="password" type="password"
+           autocomplete="current-password" required>
 
-    <button id="submitButton" type="submit" disabled>Aanmelden</button>
+    <button id="submitButton" type="submit" disabled>
+      Aanmelden
+    </button>
 
-    <button id="toggleButton" class="secondary" type="button" disabled>
+    <button id="toggleButton" class="secondary"
+            type="button" disabled>
       Nog geen account? Registreren
     </button>
 
-    <button id="resetButton" class="link" type="button" disabled>
+    <button id="resetButton" class="link"
+            type="button" disabled>
       Wachtwoord vergeten?
     </button>
 
@@ -158,7 +255,7 @@
   </button>
 
   <a class="home" href="./index.html">
-    Terug naar de startpagina
+    ← Terug naar de startpagina
   </a>
 
 </main>
@@ -206,11 +303,17 @@
     }
 
     function setMode(value) {
+
       registering = value;
+
       el("nameField").hidden = !value;
       el("name").required = value;
-      el("heading").textContent = value ? "Registreren" : "Aanmelden";
-      el("submitButton").textContent = value ? "Registreren" : "Aanmelden";
+
+      el("heading").textContent =
+        value ? "Registreren" : "Aanmelden";
+
+      el("submitButton").textContent =
+        value ? "Registreren" : "Aanmelden";
 
       el("password").autocomplete =
         value ? "new-password" : "current-password";
@@ -220,19 +323,34 @@
         : "Nog geen account? Registreren";
 
       el("resetButton").hidden = value;
+
       showMessage("");
     }
 
     function errorMessage(error) {
 
       const messages = {
-        "auth/invalid-credential": "Het e-mailadres of wachtwoord is onjuist.",
-        "auth/email-already-in-use": "Dit e-mailadres is al geregistreerd.",
-        "auth/weak-password": "Kies een sterker wachtwoord.",
-        "auth/invalid-email": "Dit e-mailadres is ongeldig.",
-        "auth/too-many-requests": "Te veel pogingen. Probeer later opnieuw.",
-        "auth/network-request-failed": "Controleer je internetverbinding.",
-        "permission-denied": "Geen toegang tot het gebruikersprofiel."
+
+        "auth/invalid-credential":
+          "Het e-mailadres of wachtwoord is onjuist.",
+
+        "auth/email-already-in-use":
+          "Dit e-mailadres is al geregistreerd.",
+
+        "auth/weak-password":
+          "Kies een sterker wachtwoord.",
+
+        "auth/invalid-email":
+          "Dit e-mailadres is ongeldig.",
+
+        "auth/too-many-requests":
+          "Te veel pogingen. Probeer later opnieuw.",
+
+        "auth/network-request-failed":
+          "Controleer je internetverbinding.",
+
+        "permission-denied":
+          "Geen toegang tot het gebruikersprofiel."
       };
 
       return messages[error.code] ||
@@ -244,14 +362,19 @@
       el("accountForm").hidden = true;
       el("logoutButton").hidden = false;
 
-      const snapshot = await getDoc(doc(db, "users", user.uid));
+      const snapshot = await getDoc(
+        doc(db, "users", user.uid)
+      );
 
       if (!snapshot.exists()) {
+
         el("heading").textContent = "Account onvolledig";
+
         showMessage(
           "Je gebruikersprofiel ontbreekt. Meld je af en neem contact op met het bestuur.",
           true
         );
+
         return;
       }
 
@@ -285,8 +408,10 @@
         );
 
       } else {
+
         el("heading").textContent = "Account";
         showMessage("Onbekende gebruikersrol.", true);
+
       }
     }
 
@@ -297,6 +422,7 @@
     el("accountForm").addEventListener("submit", async event => {
 
       event.preventDefault();
+
       if (busy) return;
 
       const email = el("email").value.trim();
@@ -304,10 +430,12 @@
       const name = el("name").value.trim();
 
       if (registering && (!name || password.length < 8)) {
+
         showMessage(
           "Vul je naam in en kies een wachtwoord van minstens 8 tekens.",
           true
         );
+
         return;
       }
 
@@ -340,6 +468,7 @@
         }
 
         el("password").value = "";
+
         await showAccount(result.user);
 
       } catch (error) {
@@ -347,20 +476,27 @@
         console.error(error);
 
         if (auth.currentUser) {
+
           el("accountForm").hidden = true;
           el("logoutButton").hidden = false;
           el("heading").textContent = "Account";
+
           showMessage(
             errorMessage(error) +
             "\nNeem contact op met het bestuur als je profiel niet kon worden opgeslagen.",
             true
           );
+
         } else {
+
           showMessage(errorMessage(error), true);
+
         }
 
       } finally {
+
         setBusy(false);
+
       }
     });
 
@@ -369,33 +505,56 @@
       const email = el("email").value.trim();
 
       if (!email || !el("email").checkValidity()) {
-        showMessage("Vul eerst je e-mailadres in.", true);
+
+        showMessage(
+          "Vul eerst je e-mailadres in.",
+          true
+        );
+
         return;
       }
 
       setBusy(true);
 
       try {
+
         await sendPasswordResetEmail(auth, email);
+
         showMessage(
           "Als dit e-mailadres geregistreerd is, ontvang je een bericht om je wachtwoord opnieuw in te stellen."
         );
+
       } catch (error) {
+
         if (error.code === "auth/user-not-found") {
-          showMessage("Als dit e-mailadres geregistreerd is, ontvang je een bericht.");
+
+          showMessage(
+            "Als dit e-mailadres geregistreerd is, ontvang je een bericht."
+          );
+
         } else {
+
           showMessage(errorMessage(error), true);
+
         }
+
       } finally {
+
         setBusy(false);
+
       }
     });
 
     el("logoutButton").addEventListener("click", async () => {
+
       try {
+
         await signOut(auth);
+
       } catch (error) {
+
         showMessage(errorMessage(error), true);
+
       }
     });
 
@@ -406,28 +565,39 @@
       try {
 
         if (user) {
+
           await showAccount(user);
+
         } else {
+
           el("accountForm").hidden = false;
           el("logoutButton").hidden = true;
+
           setMode(false);
+
         }
 
       } catch (error) {
-        showMessage(errorMessage(error), true);
-      } finally {
-        setBusy(false);
-      }
 
+        showMessage(errorMessage(error), true);
+
+      } finally {
+
+        setBusy(false);
+
+      }
     });
   }
 
   start().catch(error => {
+
     console.error(error);
+
     showMessage(
       "De verbinding met Firebase is mislukt. Probeer later opnieuw.",
       true
     );
+
   });
 
 </script>
