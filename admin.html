@@ -1,0 +1,552 @@
+
+<!DOCTYPE html>
+<html lang="nl-BE">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Ledenbeheer – ’t Steunpunt</title>
+
+  <style>
+    :root {
+      --blue: #234b78;
+      --orange: #e99030;
+      --light: #e3eefb;
+      --ink: #263d52;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, sans-serif;
+      color: var(--ink);
+      background: linear-gradient(120deg, #dceafb, #edf3fa, #fff2e2);
+    }
+
+    header {
+      background: var(--blue);
+      color: white;
+      padding: 22px 30px;
+      border-bottom: 5px solid var(--orange);
+    }
+
+    .header-inner {
+      max-width: 1150px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 30px;
+    }
+
+    .region {
+      color: #ffd09b;
+      letter-spacing: 3px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    main {
+      max-width: 1150px;
+      margin: 30px auto;
+      padding: 0 20px;
+    }
+
+    h2, h3 {
+      color: var(--blue);
+    }
+
+    .welcome {
+      margin-bottom: 25px;
+    }
+
+    .counters {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 18px;
+      margin-bottom: 30px;
+    }
+
+    .counter {
+      background: white;
+      border-radius: 15px;
+      padding: 24px;
+      text-align: center;
+      box-shadow: 0 6px 20px #234b7810;
+      border-top: 4px solid var(--blue);
+    }
+
+    .counter.pending {
+      border-top-color: var(--orange);
+    }
+
+    .number {
+      display: block;
+      font-size: 38px;
+      font-weight: bold;
+      color: var(--blue);
+      margin-bottom: 5px;
+    }
+
+    .panel {
+      background: white;
+      border-radius: 15px;
+      padding: 24px;
+      margin-bottom: 25px;
+      box-shadow: 0 6px 20px #234b7810;
+    }
+
+    .panel h3 {
+      margin-top: 0;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    th {
+      background: var(--light);
+      color: var(--blue);
+    }
+
+    th, td {
+      padding: 14px;
+      border-bottom: 1px solid #e6edf4;
+    }
+
+    button, .back {
+      border: none;
+      border-radius: 8px;
+      padding: 11px 17px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: .5;
+      cursor: wait;
+    }
+
+    .approve {
+      background: #dff3e5;
+      color: #21683b;
+    }
+
+    .revoke {
+      background: #fde7e7;
+      color: #a52b2b;
+    }
+
+    .logout {
+      background: var(--orange);
+      color: #30200f;
+    }
+
+    .back {
+      background: var(--light);
+      color: var(--blue);
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .empty {
+      color: #718096;
+      padding: 12px 0;
+    }
+
+    #message {
+      white-space: pre-wrap;
+      margin-bottom: 20px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #657789;
+      font-size: 13px;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        padding: 20px;
+      }
+
+      .panel {
+        padding: 15px;
+      }
+
+      th, td {
+        padding: 10px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-inner">
+    <div>
+      <h1>’t Steunpunt</h1>
+      <div class="region">ZUIDERKEMPEN</div>
+    </div>
+
+    <button id="logout" class="logout" hidden>
+      Afmelden
+    </button>
+  </div>
+</header>
+
+<main>
+
+  <p id="message" role="status" aria-live="polite">
+    Toegang controleren...
+  </p>
+
+  <div id="dashboard" hidden>
+
+    <div class="welcome">
+      <h2>Beheerderspaneel</h2>
+      <p id="welcome"></p>
+    </div>
+
+    <div class="counters">
+
+      <div class="counter pending">
+        <span class="number" id="pendingCount">0</span>
+        Wachtende aanvragen
+      </div>
+
+      <div class="counter">
+        <span class="number" id="approvedCount">0</span>
+        Goedgekeurde leden
+      </div>
+
+      <div class="counter">
+        <span class="number" id="totalCount">0</span>
+        Totaal aantal leden
+      </div>
+
+    </div>
+
+    <section class="panel">
+      <h3>Nieuwe en wachtende aanvragen</h3>
+      <div id="pendingList"></div>
+    </section>
+
+    <section class="panel">
+      <h3>Goedgekeurde leden</h3>
+      <div id="approvedList"></div>
+    </section>
+
+    <a class="back" href="login.html">
+      ← Terug naar mijn account
+    </a>
+
+  </div>
+
+</main>
+
+<footer>
+  vzw ’t Steunpunt – Zuiderkempen<br>
+  Samen tegen armoede en eenzaamheid
+</footer>
+
+<script type="module">
+
+  import { auth, db } from "./firebase-config.js";
+
+  import {
+    onAuthStateChanged,
+    signOut
+  } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+  import {
+    doc,
+    getDoc,
+    collection,
+    onSnapshot,
+    updateDoc
+  } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+  const dashboard = document.getElementById("dashboard");
+  const message = document.getElementById("message");
+  const logout = document.getElementById("logout");
+
+  let unsubscribe = null;
+  let stopProfile = null;
+  let session = 0;
+
+  function clearDashboard() {
+    dashboard.hidden = true;
+
+    document.getElementById("pendingList").replaceChildren();
+    document.getElementById("approvedList").replaceChildren();
+
+    if (unsubscribe) {
+      unsubscribe();
+      unsubscribe = null;
+    }
+  }
+
+  onAuthStateChanged(auth, async (user) => {
+
+    const currentSession = ++session;
+
+    clearDashboard();
+
+    if (stopProfile) {
+      stopProfile();
+      stopProfile = null;
+    }
+
+    logout.hidden = !user;
+
+    if (!user) {
+      window.location.replace("login.html");
+      return;
+    }
+
+    message.textContent = "Beheerdersrechten controleren...";
+
+    try {
+
+      const profileRef = doc(db, "users", user.uid);
+      const profile = await getDoc(profileRef);
+
+      if (currentSession !== session) return;
+
+      if (
+        !profile.exists() ||
+        profile.data().role !== "admin" ||
+        profile.data().approved !== true
+      ) {
+        message.textContent =
+          "Je hebt geen toegang tot het beheerderspaneel.";
+        return;
+      }
+
+      document.getElementById("welcome").textContent =
+        "Welkom, " + profile.data().name + ".";
+
+      stopProfile = onSnapshot(profileRef, (snapshot) => {
+
+        if (currentSession !== session) return;
+
+        if (
+          !snapshot.exists() ||
+          snapshot.data().role !== "admin" ||
+          snapshot.data().approved !== true
+        ) {
+          clearDashboard();
+          message.textContent =
+            "Je beheerdersrechten zijn niet meer geldig.";
+        }
+
+      }, () => {
+        clearDashboard();
+        message.textContent =
+          "Je beheerdersrechten konden niet worden gecontroleerd.";
+      });
+
+      dashboard.hidden = false;
+      message.textContent = "";
+
+      unsubscribe = onSnapshot(
+        collection(db, "users"),
+
+        (snapshot) => {
+
+          if (currentSession !== session || dashboard.hidden) return;
+
+          const members = [];
+
+          snapshot.forEach((item) => {
+
+            const data = item.data();
+
+            if (data.role === "member") {
+              members.push({
+                ...data,
+                id: item.id
+              });
+            }
+
+          });
+
+          members.sort((a, b) =>
+            String(a.name || "").localeCompare(
+              String(b.name || ""), "nl"
+            )
+          );
+
+          const pending = members.filter(
+            member => member.approved !== true
+          );
+
+          const approved = members.filter(
+            member => member.approved === true
+          );
+
+          document.getElementById("pendingCount").textContent =
+            pending.length;
+
+          document.getElementById("approvedCount").textContent =
+            approved.length;
+
+          document.getElementById("totalCount").textContent =
+            members.length;
+
+          renderTable("pendingList", pending, false);
+          renderTable("approvedList", approved, true);
+
+        },
+
+        (error) => {
+          clearDashboard();
+          message.textContent =
+            "Leden konden niet worden geladen: " + error.message;
+        }
+
+      );
+
+    } catch (error) {
+
+      if (currentSession !== session) return;
+
+      clearDashboard();
+      message.textContent =
+        "Er is een fout opgetreden: " + error.message;
+
+    }
+
+  });
+
+  function renderTable(containerId, members, approved) {
+
+    const container = document.getElementById(containerId);
+    container.replaceChildren();
+
+    if (members.length === 0) {
+
+      const empty = document.createElement("p");
+      empty.className = "empty";
+
+      empty.textContent = approved
+        ? "Er zijn nog geen goedgekeurde leden."
+        : "Er zijn momenteel geen wachtende aanvragen.";
+
+      container.appendChild(empty);
+      return;
+    }
+
+    const wrapper = document.createElement("div");
+    wrapper.className = "table-wrap";
+
+    const table = document.createElement("table");
+    const head = table.createTHead();
+    const headerRow = head.insertRow();
+
+    ["Naam", "E-mailadres", "Actie"].forEach((label) => {
+
+      const th = document.createElement("th");
+      th.textContent = label;
+      headerRow.appendChild(th);
+
+    });
+
+    const body = table.createTBody();
+
+    members.forEach((member) => {
+
+      const row = body.insertRow();
+
+      row.insertCell().textContent = member.name || "Onbekend";
+      row.insertCell().textContent = member.email || "";
+
+      const actionCell = row.insertCell();
+      const button = document.createElement("button");
+
+      button.className = approved ? "revoke" : "approve";
+
+      button.textContent = approved
+        ? "Toegang intrekken"
+        : "Goedkeuren";
+
+      button.addEventListener("click", async () => {
+
+        const question = approved
+          ? "Wil je de toegang van " + member.name + " intrekken?"
+          : "Wil je " + member.name + " goedkeuren?";
+
+        if (!window.confirm(question)) return;
+
+        button.disabled = true;
+
+        try {
+
+          await updateDoc(doc(db, "users", member.id), {
+            approved: !approved
+          });
+
+          message.textContent = approved
+            ? "De toegang is ingetrokken."
+            : "Het lid is goedgekeurd.";
+
+        } catch (error) {
+
+          message.textContent =
+            "De wijziging is mislukt: " + error.message;
+
+          button.disabled = false;
+
+        }
+
+      });
+
+      actionCell.appendChild(button);
+
+    });
+
+    wrapper.appendChild(table);
+    container.appendChild(wrapper);
+
+  }
+
+  logout.addEventListener("click", async () => {
+
+    try {
+      await signOut(auth);
+      window.location.replace("login.html");
+    } catch (error) {
+      message.textContent =
+        "Afmelden is mislukt: " + error.message;
+    }
+
+  });
+
+</script>
+
+</body>
+</html>
